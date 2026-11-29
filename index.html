@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Atom Plan turns complex ideas into structured, dependency-aware work you can review, refine, and execute.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atom Plan — From big idea to clear execution">
+  <meta property="og:description" content="An AI-powered planning engine for turning complex plans into actionable work.">
+  <title>Atom Plan — From big idea to clear execution</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#10141d;--panel2:#141a25;--line:#252d3b;--muted:#929bad;--text:#f3f5fa;--accent:#a78bfa;--cyan:#67e8f9;--green:#75d6ae;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .grid-bg{position:absolute;inset:0 0 auto;height:780px;pointer-events:none;opacity:.26;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent)}
+    .glow{position:absolute;top:20px;left:50%;width:760px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(124,91,230,.19),transparent 68%);pointer-events:none}
+    header{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(148,163,184,.12);background:rgba(9,11,16,.78);backdrop-filter:blur(18px)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em;font-size:18px}.mark{width:29px;height:29px;border:1px solid #7c65cb;border-radius:9px;display:grid;place-items:center;color:#c4b5fd;background:linear-gradient(145deg,#211a38,#111521);box-shadow:0 0 24px #8b5cf633}.mark svg{width:17px}
+    .navlinks{display:flex;align-items:center;gap:30px;color:#aab2c2;font-size:13px}.navlinks a:hover{color:#fff}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #51417d;border-radius:9px;padding:10px 16px;background:#211a35;color:#e9ddff;font-size:13px;font-weight:650;transition:.2s}.nav-cta:hover,.btn.primary:hover{background:#30234e;transform:translateY(-1px)}
+    .hero{position:relative;padding:108px 0 82px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #343047;border-radius:99px;padding:6px 12px;color:#c4b5fd;background:#171323;font-size:11px;letter-spacing:.11em;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #75d6ae}
+    h1{max-width:900px;margin:26px auto 20px;font-size:clamp(44px,7vw,82px);line-height:1.03;letter-spacing:-.075em;font-weight:760}.gradient{background:linear-gradient(100deg,#fff 8%,#c4b5fd 52%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto;color:#a2aabc;font-size:17px;line-height:1.8}.actions{display:flex;justify-content:center;gap:12px;margin-top:31px;flex-wrap:wrap}.btn{padding:13px 19px;font-size:13px}.btn.primary{background:#7655d5;border-color:#8b70e5;color:#fff;box-shadow:0 8px 35px #7655d52b}.btn.secondary{background:#111620;border-color:#30394a;color:#d4d9e4}.btn.secondary:hover{border-color:#59657a}
+    .micro{margin-top:17px;color:#697386;font-size:11px}.showcase{position:relative;margin:70px auto 0;max-width:1000px;text-align:left;border:1px solid #30384a;border-radius:16px;background:linear-gradient(145deg,#141a25,#0d1119);box-shadow:0 35px 100px #0009,0 0 80px #8b5cf612;overflow:hidden}.windowbar{height:44px;border-bottom:1px solid #252d3b;display:flex;align-items:center;padding:0 16px;gap:7px;color:#778195;font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:#343d4d}.window-title{margin-left:9px}.window-body{display:grid;grid-template-columns:210px 1fr 230px;min-height:365px}.side{padding:20px 14px;border-right:1px solid #252d3b;background:#0d1118}.side-label,.mini-label{font-size:9px;letter-spacing:.13em;color:#667185;text-transform:uppercase}.project{margin:12px 0 23px;padding:10px;border:1px solid #33304b;background:#1b1830;border-radius:7px;color:#ddd4ff;font-size:11px}.side-item{padding:8px 9px;color:#8993a5;font-size:11px;border-radius:6px}.side-item.active{background:#1c2230;color:#e8eaf0}.work{padding:22px 24px}.work-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.work-head strong{font-size:14px}.status{font-size:9px;color:#85d9b6;border:1px solid #315d4b;background:#14251f;border-radius:99px;padding:4px 8px}.prompt{padding:13px 14px;border:1px solid #31394a;border-radius:9px;background:#0c1119;color:#aeb7c7;font-size:11px;line-height:1.7}.prompt b{color:#e8eaf0;font-weight:600}.tree{margin-top:17px}.task{display:flex;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid #202735;color:#cbd2df;font-size:11px}.task.child{padding-left:32px;color:#98a3b5}.task small{margin-left:auto;color:#69768c;font-size:9px}.check{width:13px;height:13px;border:1px solid #66718a;border-radius:4px;flex:none}.check.done{background:#1d6047;border-color:#398d6b;position:relative}.check.done:after{content:"";position:absolute;left:3px;top:1px;width:4px;height:7px;border:solid #a4f0ce;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.inspector{border-left:1px solid #252d3b;padding:20px 15px;background:#0d1118}.inspector h4{margin:11px 0 15px;font-size:11px}.metric{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #202735;color:#8792a5;font-size:10px}.metric b{color:#e1e5ed;font-weight:550}.bar{height:5px;background:#252d3b;border-radius:9px;margin-top:7px;overflow:hidden}.bar span{display:block;width:68%;height:100%;background:linear-gradient(90deg,#8b5cf6,#67e8f9)}
+    section.content{padding:94px 0}.section-top{max-width:650px;margin-bottom:38px}.kicker{color:#a78bfa;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.section-top h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.12;margin:13px 0}.section-top p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:23px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#121722,#0d1118)}.feature-icon{width:34px;height:34px;border:1px solid #3c345c;border-radius:9px;display:grid;place-items:center;color:#c4b5fd;background:#1b1730}.feature-icon svg{width:17px}.feature h3{font-size:14px;margin:18px 0 7px}.feature p{font-size:12px;color:#929bad;line-height:1.75;margin:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.graph-card{padding:22px;border:1px solid #30384a;border-radius:14px;background:#10151e}.graph-head{display:flex;justify-content:space-between;color:#aab3c2;font-size:11px;margin-bottom:20px}.graph{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}.node{position:relative;z-index:1;padding:12px;border:1px solid #384256;border-radius:8px;background:#171e2a;font-size:10px;color:#d7deeb}.node span{display:block;color:#7e8ba0;font-size:9px;margin-top:4px}.node.accent{border-color:#6854a3;background:#201a34}.node.done{border-color:#315e4b}.node.wide{grid-column:1/-1;width:68%;justify-self:center;text-align:center}.graph-note{font-size:10px;color:#738096;margin-top:17px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{border-top:1px solid #343d4e;padding-top:17px}.step-no{color:#a78bfa;font-size:11px;letter-spacing:.1em}.step h3{font-size:15px;margin:12px 0 6px}.step p{font-size:12px;color:#929bad;line-height:1.75;margin:0}
+    .cta-panel{padding:52px 30px;text-align:center;border:1px solid #3a3158;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#322650 0%,#151321 45%,#10141d 100%)}.cta-panel h2{font-size:clamp(30px,4vw,45px);letter-spacing:-.06em;margin:0 0 10px}.cta-panel p{color:#a5aabd;font-size:13px;margin:0 auto 24px;max-width:520px}
+    footer{border-top:1px solid #222a37;padding:27px 0;color:#778195;font-size:11px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.footlinks{display:flex;gap:20px}.foot a:hover{color:#fff}
+    @media(max-width:850px){.window-body{grid-template-columns:160px 1fr}.inspector{display:none}.split{grid-template-columns:1fr;gap:30px}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.navlinks{gap:14px}.navlinks a:not(.nav-cta){display:none}.nav-cta{padding:8px 11px}.hero{padding:82px 0 55px}.hero p{font-size:14px}.showcase{margin-top:48px}.window-body{grid-template-columns:1fr}.side{display:none}.work{padding:17px 14px}.features,.steps{grid-template-columns:1fr}.content{padding:65px 0!important}.foot{align-items:flex-start;flex-direction:column}.cta-panel{padding:38px 18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div><div class="glow"></div>
+  <header><div class="wrap"><nav>
+    <a class="brand" href="#" aria-label="Atom Plan home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"/></svg></span>atom<span style="color:#a78bfa">plan</span></a>
+    <div class="navlinks"><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#architecture">Approach</a><a class="nav-cta" href="https://github.com/necto-cms/atom-plan-website" target="_blank" rel="noreferrer">Website repository ↗</a></div>
+  </nav></div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <span class="eyebrow"><span class="pulse"></span> AI-powered planning engine</span>
+      <h1>Big ideas deserve<br><span class="gradient">a clear path forward.</span></h1>
+      <p>Turn complex plans into structured, dependency-aware work. Think through the details, see how everything connects, and move from intention to execution.</p>
+      <div class="actions"><a class="btn primary" href="#workflow">Explore how it works <span>→</span></a><a class="btn secondary" href="https://github.com/necto-cms/atom-plan-website" target="_blank" rel="noreferrer">Explore website source ↗</a></div>
+      <div class="micro">A focused workspace for turning complexity into momentum.</div>
+      <div class="showcase" aria-label="Illustrative Atom Plan workspace preview">
+        <div class="windowbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">Atom Plan / Workspace / Website relaunch</span></div>
+        <div class="window-body">
+          <aside class="side"><div class="side-label">Workspace</div><div class="project">◈ &nbsp;Website relaunch</div><div class="side-label">Project</div><div class="side-item active">▦ &nbsp; Work items</div><div class="side-item">▤ &nbsp; Original plan</div><div class="side-item">⌘ &nbsp; Dependencies</div><div class="side-item">◷ &nbsp; History</div></aside>
+          <div class="work">
+            <div class="work-head"><strong>Execution plan</strong><span class="status">● Structured</span></div>
+            <div class="prompt"><b>Original idea</b><br>Launch a new product website with clear positioning, polished pages, analytics, and a reliable release process.</div>
+            <div class="tree">
+              <div class="task"><span class="check done"></span><b>01</b> Define product positioning <small>3/3</small></div>
+              <div class="task child"><span class="check done"></span>Research audience and alternatives</div>
+              <div class="task child"><span class="check done"></span>Write value proposition</div>
+              <div class="task"><span class="check"></span><b>02</b> Design the experience <small>1/4</small></div>
+              <div class="task child"><span class="check done"></span>Create information architecture</div>
+              <div class="task child"><span class="check"></span>Build responsive page system</div>
+              <div class="task"><span class="check"></span><b>03</b> Implement and validate <small>0/3</small></div>
+            </div>
+          </div>
+          <aside class="inspector"><div class="mini-label">Inspector</div><h4>Work item details</h4><div class="metric"><span>Status</span><b>In progress</b></div><div class="metric"><span>Priority</span><b>High</b></div><div class="metric"><span>Dependencies</span><b>2 items</b></div><div class="metric"><span>Subtasks</span><b>3 / 4</b></div><div class="mini-label" style="margin-top:20px">Project progress</div><div class="bar"><span></span></div></aside>
+        </div>
+      </div>
+    </div></section>
+    <section class="content" id="features"><div class="wrap">
+      <div class="section-top"><div class="kicker">Designed for complexity</div><h2>Not another checklist.<br>A better way to think through work.</h2><p>Atom Plan helps make large goals understandable without flattening the details that make them difficult.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">✳</div><h3>AI-driven decomposition</h3><p>Start with a natural-language plan. Let the planning engine reason through it and produce a structured breakdown.</p></article>
+        <article class="feature"><div class="feature-icon">⌘</div><h3>Dependency-aware structure</h3><p>Make relationships and execution order visible, so prerequisite work does not get lost in a flat task list.</p></article>
+        <article class="feature"><div class="feature-icon">▤</div><h3>Reviewable work items</h3><p>Inspect, refine, reorganize, and manage the generated work before treating it as ready to execute.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Exportable plans</h3><p>Keep the result portable with Markdown exports that can move into the tools and workflows you already use.</p></article>
+        <article class="feature"><div class="feature-icon">◷</div><h3>Project history</h3><p>Keep the original plan and its revisions understandable as the project evolves.</p></article>
+        <article class="feature"><div class="feature-icon">◇</div><h3>Provider flexibility</h3><p>Designed to work with multiple AI providers, including OpenAI, Anthropic, and DeepSeek.</p></article>
+      </div>
+    </div></section>
+    <section class="content" id="workflow" style="background:#0c1017;border-top:1px solid #1d2531;border-bottom:1px solid #1d2531"><div class="wrap split">
+      <div><div class="kicker">From intent to execution</div><div class="section-top"><h2>See the shape of the work before you start.</h2><p>Atom Plan turns a broad objective into a navigable structure. Review the work, understand what depends on what, and keep the plan editable as reality changes.</p></div>
+        <div class="steps"><div class="step"><div class="step-no">01 / INPUT</div><h3>Describe the goal</h3><p>Bring a project brief, a product idea, or a complex requirement.</p></div><div class="step"><div class="step-no">02 / REASON</div><h3>Decompose the plan</h3><p>The AI planning engine creates a hierarchy of concrete work and dependencies.</p></div><div class="step"><div class="step-no">03 / REFINE</div><h3>Make it actionable</h3><p>Review, edit, organize, and export the plan for execution.</p></div></div>
+      </div>
+      <div class="graph-card" id="architecture"><div class="graph-head"><span>Dependency map</span><span style="color:#7b8496">Illustrative preview</span></div><div class="graph">
+        <div class="node wide accent">Project objective<span>Launch a product website</span></div>
+        <div class="node">01 · Research<span>Audience & positioning</span></div><div class="node">02 · Design<span>Structure & interface</span></div>
+        <div class="node wide done">03 · Build<span>Frontend implementation</span></div>
+        <div class="node">04 · Validate<span>Quality & accessibility</span></div><div class="node">05 · Release<span>Deploy & monitor</span></div>
+      </div><div class="graph-note">A plan is more than a list: sequence, structure, and context matter.</div></div>
+    </div></section>
+    <section class="content"><div class="wrap"><div class="cta-panel"><div class="kicker">A clearer way to plan</div><h2>Make the next step obvious.</h2><p>Follow Atom Plan as it evolves, explore the implementation, and keep an eye out for the first release.</p><div class="actions"><a class="btn primary" href="https://github.com/necto-cms/atom-plan-website" target="_blank" rel="noreferrer">Explore the website repository ↗</a><a class="btn secondary" href="https://github.com/necto-cms/atom-plan-website-website" target="_blank" rel="noreferrer">Website source ↗</a></div></div></div></section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#"><span class="mark">A</span>atom<span style="color:#a78bfa">plan</span></a><span>© <span id="year"></span> Atom Plan. Built for thoughtful execution.</span><div class="footlinks"><a href="https://github.com/necto-cms/atom-plan-website" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/necto-cms/atom-plan-website-website/issues" target="_blank" rel="noreferrer">Issues</a></div></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
